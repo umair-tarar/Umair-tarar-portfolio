@@ -1,179 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import { Star, StarHalf } from "lucide-react";
+import React from "react";
+import { Star } from "lucide-react";
+import { TESTIMONIAL_AVATARS } from "@/data/testimonial-avatars";
 
-const quoteClampStyle: React.CSSProperties = {
-  display: "-webkit-box",
-  WebkitLineClamp: 4,
-  WebkitBoxOrient: "vertical",
-  overflow: "hidden",
-};
-
-const getInitials = (name: string) => {
-  const parts = name.trim().split(/\s+/);
-  const initials = (parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "");
-  return initials.toUpperCase();
-};
-
-const InfiniteMovingCards = ({
-  items,
-  direction = "left",
-  speed = "fast",
-  pauseOnHover = true,
-  className,
-}: {
-  items: {
-    quote: string;
-    name: string;
-    title: string;
-    rating?: number;
-  }[];
-  direction?: "left" | "right";
-  speed?: "fast" | "normal" | "slow";
-  pauseOnHover?: boolean;
-  className?: string;
-}) => {
-  const containerRef = React.useRef<HTMLDivElement | null>(null);
-  const scrollerRef = React.useRef<HTMLUListElement | null>(null);
-
-  useEffect(() => {
-    addAnimation();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const [start, setStart] = useState(false);
-
-  function addAnimation() {
-    if (containerRef.current && scrollerRef.current) {
-      const scrollerContent = Array.from(scrollerRef.current.children);
-
-      scrollerContent.forEach((item) => {
-        const duplicatedItem = item.cloneNode(true);
-        if (scrollerRef.current) {
-          scrollerRef.current.appendChild(duplicatedItem);
-        }
-      });
-
-      getDirection();
-      getSpeed();
-      setStart(true);
-    }
-  }
-
-  const getDirection = () => {
-    if (containerRef.current) {
-      // use valid animation-direction values: 'normal' or 'reverse'
-      if (direction === "left") {
-        containerRef.current.style.setProperty(
-          "--animation-direction",
-          "normal",
-        );
-      } else {
-        containerRef.current.style.setProperty(
-          "--animation-direction",
-          "reverse",
-        );
-      }
-    }
-  };
-
-  const getSpeed = () => {
-    if (containerRef.current) {
-      if (speed === "fast") {
-        containerRef.current.style.setProperty("--animation-duration", "30s");
-      } else if (speed === "normal") {
-        containerRef.current.style.setProperty("--animation-duration", "60s");
-      } else {
-        // slow
-        containerRef.current.style.setProperty("--animation-duration", "120s");
-      }
-    }
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "scroller relative z-20 max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]",
-        className,
-      )}
-    >
-      <ul
-        ref={scrollerRef}
-        className={cn(
-          "flex w-max min-w-full shrink-0 flex-nowrap gap-4 py-4",
-          start && "animate-scroll",
-          pauseOnHover && "hover:[animation-play-state:paused]",
-        )}
-      >
-        {items.map((item, idx) => (
-          <li
-            className="relative flex h-[140px] w-[260px] max-w-full flex-shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-white/5 px-4 py-3 sm:h-[160px] sm:w-[320px] md:h-[200px] md:w-[420px] lg:w-[480px] dark:border-white/6 dark:bg-card"
-            key={`${item.name}-${idx}`}
-          >
-            <blockquote className="relative z-10 flex h-full flex-col overflow-hidden">
-              <div
-                aria-hidden
-                className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-gradient-to-br from-primary/30 to-accent/20 blur-3xl opacity-80 pointer-events-none"
-              />
-
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-semibold text-foreground text-sm">
-                    {item.name}
-                  </p>
-                  <p className="text-xs text-foreground/60">{item.title}</p>
-                </div>
-                <div className="flex items-center gap-1" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => {
-                    const pattern = [5, 4.5, 4] as const;
-                    const rating = pattern[idx % pattern.length];
-                    const full = rating >= i + 1;
-                    const half = !full && rating >= i + 0.5;
-                    if (full) {
-                      return (
-                        <Star
-                          key={i}
-                          className="h-4 w-4 text-yellow-400 fill-yellow-400"
-                          strokeWidth={1}
-                        />
-                      );
-                    }
-                    if (half) {
-                      return (
-                        <StarHalf
-                          key={i}
-                          className="h-4 w-4 text-yellow-400 fill-yellow-400"
-                          strokeWidth={1}
-                        />
-                      );
-                    }
-                    return (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 text-foreground/30"
-                        strokeWidth={1}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-
-              <p
-                className="relative z-20 mt-4 text-sm leading-relaxed text-foreground/80 italic"
-                style={quoteClampStyle}
-              >
-                “{item.quote}”
-              </p>
-            </blockquote>
-          </li>
-        ))}
-        ​
-      </ul>
-
-      <style>{`\n        .scroller ul{ display:flex; }\n        @keyframes scroll { \n          from { transform: translateX(0); }\n          to { transform: translateX(calc(-50%)); }\n        }\n        .animate-scroll{ animation: scroll var(--animation-duration,40s) linear infinite var(--animation-direction,forwards); }\n      `}</style>
-    </div>
-  );
+type Testimonial = {
+  quote: string;
+  name: string;
+  title: string;
+  rating?: number;
 };
 
 const testimonials = [
@@ -310,40 +143,142 @@ const testimonials = [
   },
 ];
 
+const getInitials = (name: string) => {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "")).toUpperCase();
+};
+
+const TestimonialCard = ({ item }: { item: Testimonial }) => {
+  const avatar = TESTIMONIAL_AVATARS[item.name];
+  return (
+    <article className="group relative overflow-hidden rounded-3xl border border-blue-300/20 bg-gradient-to-br from-blue-500/[0.14] via-slate-950/90 to-violet-500/[0.10] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.42)] transition duration-300 [transform-style:preserve-3d] hover:-translate-y-1 hover:border-sky-300/50 hover:shadow-[0_24px_50px_rgba(37,99,235,0.28)]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sky-400/20 blur-3xl"
+      />
+      <div className="relative flex items-center gap-1" aria-label={`${item.rating ?? 5} out of 5 stars`}>
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className="h-4 w-4 fill-yellow-400 text-yellow-400"
+            strokeWidth={1}
+          />
+        ))}
+      </div>
+      <p className="relative mt-3 text-sm leading-relaxed text-blue-50/90">
+        “{item.quote}”
+      </p>
+      <footer className="relative mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
+        {avatar ? (
+          <img
+            src={avatar}
+            alt={item.name}
+            loading="lazy"
+            className="h-11 w-11 shrink-0 rounded-full border border-sky-300/40 object-cover shadow-[0_8px_20px_rgba(37,99,235,0.35)]"
+          />
+        ) : (
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-bold text-white">
+            {getInitials(item.name)}
+          </span>
+        )}
+        <span className="min-w-0">
+          <span className="block truncate text-sm font-semibold text-white">
+            {item.name}
+          </span>
+          <span className="block truncate text-xs text-sky-200/70">
+            {item.title}
+          </span>
+        </span>
+      </footer>
+    </article>
+  );
+};
+
+const MarqueeColumn = ({
+  items,
+  reverse = false,
+  duration,
+  className = "",
+}: {
+  items: Testimonial[];
+  reverse?: boolean;
+  duration: string;
+  className?: string;
+}) => (
+  <div className={"min-w-0 " + className}>
+    <div
+      className="testimonial-marquee-column flex flex-col gap-4"
+      style={{
+        animationDuration: duration,
+        animationDirection: reverse ? "reverse" : "normal",
+      }}
+    >
+      {[...items, ...items].map((item, idx) => (
+        <TestimonialCard key={`${item.name}-${idx}`} item={item} />
+      ))}
+    </div>
+  </div>
+);
+
 export const TestimonialsSection = () => {
+  const columns = [
+    testimonials.slice(0, 6),
+    testimonials.slice(6, 12),
+    testimonials.slice(12, 18),
+  ];
+
   return (
     <section
       id="testimonials"
-      className="relative bg-gradient-to-b from-black/60 via-background to-background py-24"
+      className="relative overflow-hidden bg-gradient-to-b from-black/60 via-background to-background py-24"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="max-w-3xl space-y-4 text-left">
-          <span className="text-xs uppercase tracking-[0.3em] text-white">
+        <div className="mx-auto max-w-3xl space-y-4 text-center">
+          <span className="text-xs uppercase tracking-[0.3em] text-sky-300">
             Testimonials
           </span>
           <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-            Growth leaders trust M.Umair with their most audacious goals.
+            What <span className="text-sky-400">Clients</span> Say
           </h2>
+          <p className="text-sm text-foreground/60">
+            Real feedback from clients, companies and local businesses.
+          </p>
         </div>
 
-        <div className="mt-12 space-y-6">
-          <InfiniteMovingCards
-            items={testimonials}
-            direction="left"
-            speed="slow"
-            pauseOnHover={true}
+        <div className="testimonial-marquee mt-12 grid h-[640px] grid-cols-1 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] sm:grid-cols-2 lg:grid-cols-3">
+          <MarqueeColumn items={columns[0]} duration="42s" />
+          <MarqueeColumn
+            items={columns[1]}
+            reverse
+            duration="48s"
+            className="hidden sm:block"
           />
-
-          {/* Additional row moving in opposite direction */}
-          <InfiniteMovingCards
-            items={testimonials}
-            direction="right"
-            speed="slow"
-            pauseOnHover={true}
-            className="mt-2 [&_ul>li]:w-[260px] sm:[&_ul>li]:w-[320px] md:[&_ul>li]:w-[420px] lg:[&_ul>li]:w-[480px]"
+          <MarqueeColumn
+            items={columns[2]}
+            duration="45s"
+            className="hidden lg:block"
           />
         </div>
       </div>
+
+      <style>{`
+        @keyframes testimonial-scroll-up {
+          from { transform: translateY(0); }
+          to { transform: translateY(calc(-50% - 0.5rem)); }
+        }
+        .testimonial-marquee-column {
+          animation-name: testimonial-scroll-up;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          will-change: transform;
+        }
+        .testimonial-marquee:hover .testimonial-marquee-column {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .testimonial-marquee-column { animation: none; }
+        }
+      `}</style>
     </section>
   );
 };
