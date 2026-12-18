@@ -1,32 +1,35 @@
+import { Suspense, lazy } from "react";
 import HeroSection from "@/components/sections/hero-section";
 import KeywordBand from "@/components/sections/keyword-band";
 import AboutSection from "@/components/sections/about-section";
-import CapabilitiesSection from "@/components/sections/capabilities-section";
-import ProblemSection from "@/components/sections/problem-section";
-import FunnelSection from "@/components/sections/funnel-section";
-import WorkSection from "@/components/sections/work-section";
-import PricingSection from "@/components/sections/pricing-section";
-import ApproachSection from "@/components/sections/approach-section";
-import TestimonialsSection from "@/components/sections/testimonials-section";
-import RecommendationsSection from "@/components/sections/recommendations-section";
-import CalculatorSection from "@/components/sections/calculator-section";
-import ToolsSection from "@/components/sections/tools-section";
-import ChecklistSection from "@/components/sections/checklist-section";
-import FaqSection from "@/components/sections/faq-section";
-import BookingSection from "@/components/sections/booking-section";
-import CtaSection from "@/components/sections/cta-section";
 import SectionDivider from "@/components/common/section-divider";
-import WorldSection from "@/components/sections/world-section";
-import MapPackDemo from "@/components/sections/map-pack-demo";
-import TerminalSection from "@/components/sections/terminal-section";
-import BeforeAfterSection from "@/components/sections/before-after-section";
 import { SiteLayout } from "@/components/layout/site-layout";
-import { useCardTilt, usePrefetch3D, useScrollReveal } from "@/hooks/use-site-effects";
+import { useCardTilt, useScrollReveal } from "@/hooks/use-site-effects";
+
+// Below-the-fold sections are split into separate chunks so the first
+// screen loads fast; they stream in right after without changing the design.
+const CapabilitiesSection = lazy(() => import("@/components/sections/capabilities-section"));
+const ProblemSection = lazy(() => import("@/components/sections/problem-section"));
+const FunnelSection = lazy(() => import("@/components/sections/funnel-section"));
+const MapPackDemo = lazy(() => import("@/components/sections/map-pack-demo"));
+const TerminalSection = lazy(() => import("@/components/sections/terminal-section"));
+const WorkSection = lazy(() => import("@/components/sections/work-section"));
+const BeforeAfterSection = lazy(() => import("@/components/sections/before-after-section"));
+const PricingSection = lazy(() => import("@/components/sections/pricing-section"));
+const WorldSection = lazy(() => import("@/components/sections/world-section"));
+const ApproachSection = lazy(() => import("@/components/sections/approach-section"));
+const RecommendationsSection = lazy(() => import("@/components/sections/recommendations-section"));
+const TestimonialsSection = lazy(() => import("@/components/sections/testimonials-section"));
+const CalculatorSection = lazy(() => import("@/components/sections/calculator-section"));
+const ToolsSection = lazy(() => import("@/components/sections/tools-section"));
+const ChecklistSection = lazy(() => import("@/components/sections/checklist-section"));
+const FaqSection = lazy(() => import("@/components/sections/faq-section"));
+const BookingSection = lazy(() => import("@/components/sections/booking-section"));
+const CtaSection = lazy(() => import("@/components/sections/cta-section"));
 
 export default function Index() {
   useScrollReveal();
   useCardTilt();
-  usePrefetch3D();
 
   return (
     <SiteLayout>
@@ -34,26 +37,28 @@ export default function Index() {
       <KeywordBand />
       <AboutSection />
       <SectionDivider />
-      <CapabilitiesSection />
-      <ProblemSection />
-      <SectionDivider />
-      <FunnelSection />
-      <MapPackDemo />
-      <TerminalSection />
-      <WorkSection />
-      <BeforeAfterSection />
-      <PricingSection />
-      <SectionDivider />
-      <WorldSection />
-      <ApproachSection />
-      <RecommendationsSection />
-      <TestimonialsSection />
-      <CalculatorSection />
-      <ToolsSection />
-      <ChecklistSection />
-      <FaqSection />
-      <BookingSection />
-      <CtaSection />
+      <Suspense fallback={null}>
+        <CapabilitiesSection />
+        <ProblemSection />
+        <SectionDivider />
+        <FunnelSection />
+        <MapPackDemo />
+        <TerminalSection />
+        <WorkSection />
+        <BeforeAfterSection />
+        <PricingSection />
+        <SectionDivider />
+        <WorldSection />
+        <ApproachSection />
+        <RecommendationsSection />
+        <TestimonialsSection />
+        <CalculatorSection />
+        <ToolsSection />
+        <ChecklistSection />
+        <FaqSection />
+        <BookingSection />
+        <CtaSection />
+      </Suspense>
     </SiteLayout>
   );
 }

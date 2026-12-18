@@ -20,7 +20,24 @@ export function useScrollReveal() {
       { threshold: 0.1 },
     );
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // Sections below the fold stream in as separate chunks; watch for
+    // their .reveal elements so they animate in too.
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.classList.contains("reveal")) observer.observe(node);
+          node
+            .querySelectorAll<HTMLElement>(".reveal:not(.is-visible)")
+            .forEach((el) => observer.observe(el));
+        });
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      mo.disconnect();
+    };
   }, []);
 }
 

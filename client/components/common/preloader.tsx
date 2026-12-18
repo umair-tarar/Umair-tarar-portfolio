@@ -21,8 +21,8 @@ export default function Preloader() {
     } catch {
       /* ignore */
     }
-    const t1 = setTimeout(() => setPhase("hide"), 1500);
-    const t2 = setTimeout(() => setPhase("gone"), 2200);
+    const t1 = setTimeout(() => setPhase("hide"), 650);
+    const t2 = setTimeout(() => setPhase("gone"), 1250);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
