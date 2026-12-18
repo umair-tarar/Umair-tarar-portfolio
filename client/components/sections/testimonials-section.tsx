@@ -151,7 +151,7 @@ const getInitials = (name: string) => {
 const TestimonialCard = ({ item }: { item: Testimonial }) => {
   const avatar = TESTIMONIAL_AVATARS[item.name];
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-blue-300/20 bg-gradient-to-br from-blue-500/[0.14] via-slate-950/90 to-violet-500/[0.10] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.42)] transition duration-300 [transform-style:preserve-3d] hover:-translate-y-1 hover:border-sky-300/50 hover:shadow-[0_24px_50px_rgba(37,99,235,0.28)]">
+    <article className="group relative w-full overflow-hidden rounded-3xl border border-blue-300/20 bg-gradient-to-br from-blue-500/[0.14] via-slate-950/90 to-violet-500/[0.10] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.42)] transition duration-300 [transform-style:preserve-3d] hover:-translate-y-1 hover:border-sky-300/50 hover:shadow-[0_24px_50px_rgba(37,99,235,0.28)]">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sky-400/20 blur-3xl"
@@ -245,7 +245,8 @@ export const TestimonialsSection = () => {
           </p>
         </div>
 
-        <div className="testimonial-marquee mt-12 grid h-[640px] grid-cols-1 gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative mt-12">
+          <div className="testimonial-marquee grid h-[640px] grid-cols-1 items-start gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] sm:grid-cols-2 lg:grid-cols-3">
           <MarqueeColumn items={columns[0]} duration="42s" />
           <MarqueeColumn
             items={columns[1]}
@@ -257,6 +258,15 @@ export const TestimonialsSection = () => {
             items={columns[2]}
             duration="45s"
             className="hidden lg:block"
+          />
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#050816] to-transparent sm:w-16"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#050816] to-transparent sm:w-16"
           />
         </div>
       </div>
