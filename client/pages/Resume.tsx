@@ -175,7 +175,7 @@ export default function Resume() {
               </div>
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <Button asChild className="w-full sm:w-auto">
-                  <a href="/Resume.pdf" download>
+                  <a href="/Social%20Media%20Resume.pdf" download="Muhammad_Umair_Tarar_CV.pdf">
                     <Download /> Download PDF
                   </a>
                 </Button>
