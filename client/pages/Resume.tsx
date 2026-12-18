@@ -5,6 +5,8 @@ import { Download, Phone, Mail, MapPin } from "lucide-react";
 
 const hardSkills = [
   "Social Media Marketing",
+  "Local SEO & Google Business Profile",
+  "Meta Ads",
   "SEO & Off-Page SEO",
   "WordPress",
   "Email Marketing",
@@ -27,6 +29,11 @@ const softSkills = [
 const languages = ["English", "Urdu", "Punjabi"];
 
 const educationHistory = [
+  {
+    title: "Master in Computer Science (MCS)",
+    institution: "University of the Punjab, Lahore",
+    year: "September 2022 – February 2024",
+  },
   {
     title: "Bachelor of Computer Science",
     institution: "Riphah International University, Faisalabad",
@@ -140,7 +147,7 @@ export default function Resume() {
                   Muhammad Umair Tarar
                 </h1>
                 <p className="mt-2 text-base sm:text-lg text-foreground/70">
-                  Digital Marketer &amp; Local SEO Specialist
+                  Digital Media Marketing Specialist | Social Media Marketing | Local SEO
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-foreground/80">
                   <a
@@ -150,13 +157,19 @@ export default function Resume() {
                     <Phone className="h-4 w-4" /> +92 311 6302186
                   </a>
                   <a
+                    href="tel:+923460202186"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1"
+                  >
+                    <Phone className="h-4 w-4" /> +92 346 0202186
+                  </a>
+                  <a
                     href="mailto:tararu810@gmail.com"
                     className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1"
                   >
                     <Mail className="h-4 w-4" /> tararu810@gmail.com
                   </a>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
-                    <MapPin className="h-4 w-4" /> D-Type, Faisalabad
+                    <MapPin className="h-4 w-4" /> Faisalabad, Pakistan
                   </span>
                 </div>
               </div>
@@ -185,17 +198,18 @@ export default function Resume() {
                 </h2>
                 <div className="space-y-4 text-sm leading-6 text-foreground/70">
                   <p>
-                    Dynamic and results-driven professional with 6+ years of
-                    experience in the digital marketing industry — including 4
-                    years as a Business Development Manager and 2 years as a
-                    Social Media Marketing Specialist.
+                    Digital media and social media marketing specialist with
+                    4+ years of experience across social media marketing, local
+                    SEO, lead generation and business development. Currently
+                    Digital Marketing Executive at Cebrix Marketing (remote),
+                    promoted from Social Media Marketing Specialist.
                   </p>
                   <p>
-                    Proven ability to lead client acquisition, build long-term
-                    relationships, and drive business growth through tailored
-                    marketing strategies. Skilled in social media marketing,
-                    SEO, and WordPress development. Passionate about combining
-                    creativity with data to deliver measurable results.
+                    Skilled in Google Business Profile and local SEO, Meta Ads,
+                    content strategy, WordPress, on-page and off-page SEO, and
+                    performance reporting. Focused on turning online visibility
+                    into enquiries, calls and qualified leads for local and
+                    service-based businesses.
                   </p>
                 </div>
               </section>
@@ -212,161 +226,89 @@ export default function Resume() {
                 <div className="space-y-8">
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        Pakistan Software Export Board (PSEB)
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2025 – 2026
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">Cebrix Marketing</h3>
+                      <span className="text-xs text-foreground/60">August 2022 – Present</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Digital Media Marketing Intern – 6-month internship
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Digital Marketing Executive (October 2025 – Present) · Social Media Marketing Specialist (August 2022 – October 2025) — Lahore, Pakistan (Remote)</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>
-                        Completed a 6-month Digital Media Marketing internship
-                        under the Pakistan Software Export Board (PSEB).
-                      </li>
-                      <li>
-                        Gained hands-on experience in SEO, social media
-                        marketing, content creation, lead generation, and
-                        digital advertising.
-                      </li>
-                      <li>
-                        Worked on real-world marketing projects and used a
-                        variety of digital marketing tools.
-                      </li>
-                      <li>
-                        Developed practical skills in online branding, audience
-                        engagement, and marketing strategy execution.
-                      </li>
+                      <li>Promoted to Digital Marketing Executive after more than three years as Social Media Marketing Specialist.</li>
+                      <li>Enhance brand visibility and engagement across digital platforms through strategies designed to attract the right audience and convert attention into enquiries.</li>
+                      <li>Manage social media marketing, SEO campaigns and WordPress website projects for clients.</li>
+                      <li>Support client acquisition and growth strategies and collaborate with teams on data-driven marketing plans.</li>
                     </ul>
                   </article>
 
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        TECH-HUB Innovation Center, Faisalabad
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2025 – 2025
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">TECH-HUB Systems (PVT) Limited</h3>
+                      <span className="text-xs text-foreground/60">August 2025 – April 2026</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Digital Media Marketing Intern
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Digital Media Specialist — Faisalabad, Pakistan (On-site)</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>Assisted in executing digital growth strategies.</li>
-                      <li>
-                        Managed social media platforms and supported SEO
-                        campaigns.
-                      </li>
-                      <li>
-                        Created engaging content and gained hands-on experience
-                        with marketing tools.
-                      </li>
+                      <li>Strengthened the brand&apos;s digital presence through innovative strategies and impactful campaigns.</li>
+                      <li>Executed digital growth strategies, managed social media platforms and supported SEO campaigns, including on-page SEO.</li>
+                      <li>Created engaging content and applied marketing tools to improve audience reach and engagement.</li>
                     </ul>
                   </article>
 
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        DEP LLC
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2025 – 2025
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">DEP LLC</h3>
+                      <span className="text-xs text-foreground/60">March 2025 – May 2025</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Social Media Marketing Specialist
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Social Media Marketing Intern — Lahore, Pakistan (On-site)</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>Led client acquisition and growth strategies.</li>
-                      <li>
-                        Managed social media marketing, SEO campaigns, and
-                        WordPress development projects.
-                      </li>
+                      <li>Supported the digital marketing team in enhancing the brand&apos;s online presence.</li>
+                      <li>Assisted in planning, creating and managing engaging social media content.</li>
                     </ul>
                   </article>
 
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        Cebrix Marketing
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2024 – Present
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">Arfa Technologies</h3>
+                      <span className="text-xs text-foreground/60">January 2025 – April 2025</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Social Media Marketing Specialist – Remote
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Business Development Executive — Lahore, Pakistan (On-site)</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>
-                        Managing client acquisition and growth strategies.
-                      </li>
-                      <li>
-                        Handling social media marketing, SEO campaigns, and
-                        WordPress website projects.
-                      </li>
-                      <li>
-                        Collaborating with teams to develop data-driven
-                        marketing strategies.
-                      </li>
+                      <li>Generated quality leads and worked to secure projects for IT and digital services, including SEO, social media marketing, graphic designing and web development.</li>
+                      <li>Used targeted outreach and email marketing to build a project pipeline and strengthen client relationships.</li>
                     </ul>
                   </article>
 
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        MF Bzone Group of Companies (QuickBidEstimating)
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2024 – 2024
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">MF Bzone Group of Companies — QuickBid Estimating</h3>
+                      <span className="text-xs text-foreground/60">July 2024 – January 2025</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Business Development Manager
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Business Development Executive</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>
-                        Focused on lead generation for construction and
-                        estimation services.
-                      </li>
-                      <li>
-                        Developed targeting strategies, optimized campaigns, and
-                        improved conversion rates.
-                      </li>
-                      <li>
-                        Built strong foundation in construction industry lead
-                        generation.
-                      </li>
+                      <li>Assigned to QuickBid Estimating, generating quality leads and securing projects in construction estimation services.</li>
+                      <li>Developed targeting strategies, optimised outreach campaigns and improved conversion rates.</li>
+                      <li>Worked with estimation tools including PlanSwift and On-Screen Takeoff.</li>
                     </ul>
                   </article>
 
                   <article>
                     <header className="flex flex-wrap items-baseline gap-2">
-                      <h3 className="text-base md:text-lg font-semibold">
-                        Surblund Consultants
-                      </h3>
-                      <span className="text-xs text-foreground/60">
-                        2022 – 2024
-                      </span>
+                      <h3 className="text-base md:text-lg font-semibold">Surblund International Company</h3>
+                      <span className="text-xs text-foreground/60">March 2023 – June 2024</span>
                     </header>
-                    <p className="mt-1 text-sm text-foreground/80">
-                      Lead Generation Specialist
-                    </p>
+                    <p className="mt-1 text-sm text-foreground/80">Lead Generation Specialist</p>
                     <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
-                      <li>
-                        Focused on generating leads for architects and
-                        estimation services.
-                      </li>
-                      <li>
-                        Designed and implemented effective targeting strategies.
-                      </li>
-                      <li>
-                        Improved conversion rates through optimized campaigns.
-                      </li>
+                      <li>Generated leads for architecture projects through targeted outreach and campaign optimisation.</li>
+                      <li>Designed and implemented targeting strategies to reach relevant prospects and improve conversion rates.</li>
+                    </ul>
+                  </article>
+
+                  <article>
+                    <header className="flex flex-wrap items-baseline gap-2">
+                      <h3 className="text-base md:text-lg font-semibold">Pakistan Software Export Board (PSEB)</h3>
+                      <span className="text-xs text-foreground/60">30 October 2025 – 31 March 2026</span>
+                    </header>
+                    <p className="mt-1 text-sm text-foreground/80">Digital Media Marketing Intern</p>
+                    <ul className="mt-3 list-inside list-disc marker:text-primary text-sm text-foreground/70">
+                      <li>Completed a Digital Media Marketing internship with hands-on work in SEO, social media marketing, content creation, lead generation and digital advertising.</li>
+                      <li>Worked on real-world marketing projects using a variety of digital marketing tools, developing practical skills in online branding, audience engagement and campaign execution.</li>
                     </ul>
                   </article>
                 </div>
