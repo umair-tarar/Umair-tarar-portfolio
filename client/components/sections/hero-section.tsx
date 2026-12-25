@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   MapPin,
@@ -8,10 +8,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROTATING_WORDS } from "@/data/site";
-import { canRender3D } from "@/hooks/use-site-effects";
 import ScrambleText from "@/components/common/scramble-text";
-
-const HeroScene = lazy(() => import("@/components/common/hero-scene"));
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -31,33 +28,8 @@ function RotatingWord() {
   );
 }
 
-const CHIPS = [
-  { icon: MapPin, label: "Google Maps", pos: "left-0 top-4 sm:-left-2", delay: "0s" },
-  { icon: Star, label: "More reviews", pos: "right-0 top-16 sm:-right-2", delay: "1.2s" },
-  { icon: Phone, label: "More calls", pos: "left-2 bottom-12 sm:-left-4", delay: "2.1s" },
-  { icon: Navigation, label: "Directions", pos: "right-2 bottom-4", delay: "0.6s" },
-];
 
 const HeroSection = () => {
-  const [show3D, setShow3D] = useState(false);
-  const [heroActive, setHeroActive] = useState(true);
-  const sceneBox = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!canRender3D()) return;
-    // Let the headline paint first; bring the 3D scene in when idle.
-    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) { const id = ric(() => setShow3D(true), { timeout: 4000 }); return () => (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id); }
-    const t = window.setTimeout(() => setShow3D(true), 3000);
-    return () => window.clearTimeout(t);
-  }, []);
-  useEffect(() => {
-    const el = sceneBox.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setHeroActive(e.isIntersecting), { rootMargin: "80px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <section id="top" className="relative isolate overflow-hidden">
       <div aria-hidden className="hero-bg">
@@ -135,28 +107,21 @@ const HeroSection = () => {
 
         {/* 3D scene + timeline */}
         <div className="space-y-6">
-          <div ref={sceneBox} data-parallax="0.05" className="relative mx-auto h-[300px] w-full max-w-md sm:h-[340px]">
-            <div className="absolute inset-6 -z-10 rounded-full bg-brand/20 blur-3xl" />
-            <div className="hero-orbit" aria-hidden />
-            {show3D ? (
-              <div className="absolute inset-0">
-                <Suspense fallback={null}>
-                  <HeroScene active={heroActive} />
-                </Suspense>
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+            <div className="rounded-[2rem] bg-gradient-to-br from-brand via-accent2/60 to-brand-dark p-[2px] shadow-glow-lg">
+              <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-background">
+                <img src="/umair.webp" alt="Muhammad Umair Tarar" className="aspect-[4/5] w-full object-cover object-top" fetchPriority="high" decoding="async" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/85 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5">
+                  <p className="font-display text-xl font-bold text-white">Muhammad Umair Tarar</p>
+                  <p className="text-sm text-white/70">Digital Marketer &amp; Local SEO Specialist</p>
+                </div>
               </div>
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <MapPin className="animate-float text-brand" size={120} strokeWidth={1.2} />
-              </div>
-            )}
+            </div>
             {CHIPS.map(({ icon: Icon, label, pos, delay }) => (
-              <div
-                key={label}
-                className={`glass absolute ${pos} flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shadow-glow`}
-                style={{ animation: `float 6s ease-in-out ${delay} infinite` }}
-              >
-                <Icon size={13} className="text-brand" />
-                {label}
+              <div key={label} className={`glass absolute ${pos} flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shadow-glow`} style={{ animation: `float 6s ease-in-out ${delay} infinite` }}>
+                <Icon size={13} className="text-brand" />{label}
               </div>
             ))}
           </div>

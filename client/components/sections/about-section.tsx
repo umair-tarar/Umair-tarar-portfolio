@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { GraduationCap, MapPin, Play, X } from "lucide-react";
+import { GraduationCap, Play, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SectionHeading from "@/components/common/section-heading";
 import { CONTACT } from "@/data/site";
@@ -57,40 +57,19 @@ export default function AboutSection() {
     <section id="about" className="relative overflow-hidden py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* Photo */}
-          <div data-parallax="0.07" className="reveal tilt relative mx-auto w-full max-w-sm">
+          {/* Proof card */}
+          <div className="reveal tilt relative mx-auto w-full max-w-md">
             <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
-            <div className="rounded-[2rem] bg-gradient-to-br from-brand via-accent2/60 to-brand-dark p-[2px] shadow-glow-lg">
-              <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-background">
-                <img
-                  src="/umair.webp"
-                  alt="Muhammad Umair Tarar, Digital Marketer and Local SEO Specialist"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                  loading="lazy" decoding="async"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/80 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <p className="font-display text-xl font-bold text-white">
-                    Muhammad Umair Tarar
-                  </p>
-                  <p className="text-sm text-white/70">
-                    Digital Marketer &amp; Local SEO Specialist
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="glass absolute -left-4 top-10 hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-glow sm:flex"
-              style={{ animation: "float 6s ease-in-out infinite" }}
-            >
-              <MapPin size={14} className="text-brand" /> Local SEO
-            </div>
-            <div
-              className="glass absolute -right-4 top-1/2 hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-white shadow-glow sm:flex"
-              style={{ animation: "float 6s ease-in-out 1.5s infinite" }}
-            >
-              Meta Ads
+            <div className="overflow-hidden rounded-[2rem] border border-brand/40 bg-gradient-to-br from-[#0b1e4b] via-[#071633] to-black p-8 shadow-glow-lg sm:p-10">
+              <p className="font-display text-6xl font-extrabold leading-none text-brand sm:text-7xl">9<span className="text-white">+</span></p>
+              <h3 className="mt-4 text-xl font-bold text-white">Projects live in one portfolio</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">Client portfolios, sample portfolios and a live SaaS, all designed and built by me and shown below in Recent Projects.</p>
+              <ul className="mt-6 space-y-4 text-sm text-white/80">
+                <li className="flex gap-3"><span className="text-brand">→</span><span><strong className="text-white">Client portfolios</strong> for freelancers and consultants, with services, case studies and WhatsApp chat in one link.</span></li>
+                <li className="flex gap-3"><span className="text-brand">→</span><span><strong className="text-white">PureListVerifier</strong>, a live email verification SaaS I built and run.</span></li>
+                <li className="flex gap-3"><span className="text-brand">→</span><span><strong className="text-white">Local SEO and Meta Ads</strong> that help local businesses get found on Google Maps and turn searches into calls.</span></li>
+              </ul>
+              <a href="#book" className="magnetic btn-shimmer mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 font-semibold text-brand-foreground shadow-glow-lg transition hover:bg-brand-dark">Do you want the same for your business?</a>
             </div>
           </div>
 

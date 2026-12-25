@@ -24,13 +24,27 @@
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Poppins:wght@600;700&display=swap" />
     </noscript>
+    <link rel="preload" as="image" href="/umair.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/umair.webp" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
 
   <body>
-    <div id="root"><div style="min-height:100vh;background:#0A0F2C;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;padding:24px"><div><p style="color:#60a5fa;letter-spacing:.25em;font-size:12px;font-weight:700">DIGITAL MARKETER &amp; LOCAL SEO SPECIALIST</p><h1 style="font-size:42px;line-height:1.1;margin:12px 0">Get found on Google Maps and turn searches into customers.</h1><p style="color:rgba(255,255,255,.7)">I&#39;m Muhammad Umair Tarar. I help local businesses rank higher on Google Maps and grow with SEO, social media and Meta Ads.</p></div></div></div>
+    <style>
+#intro-loader{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:system-ui,sans-serif;animation:intro-hide .45s ease 1.22s forwards}
+#intro-loader img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #3b82f6;box-shadow:0 0 45px rgba(59,130,246,.55)}
+#intro-loader .n{color:#fff;font-size:26px;font-weight:800;letter-spacing:.02em;text-align:center;padding:0 16px}
+#intro-loader .t{color:#93c5fd;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+#intro-loader .bar{width:min(260px,70vw);height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#intro-loader .bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#60a5fa,#93c5fd);transform-origin:left;transform:scaleX(0);animation:intro-line 1.15s linear forwards}
+@keyframes intro-line{to{transform:scaleX(1)}}
+@keyframes intro-hide{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<div id="intro-loader" aria-hidden="true"><img src="/umair.webp" alt=""><div class="n">Muhammad Umair Tarar</div><div class="t">Digital Marketer &amp; Local SEO</div><div class="bar"><i></i></div></div>
+<script>setTimeout(function(){var e=document.getElementById('intro-loader');if(e)e.remove()},1750)</script>
+<div id="root"><div style="min-height:100vh;background:#0A0F2C;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;padding:24px"><div><p style="color:#60a5fa;letter-spacing:.25em;font-size:12px;font-weight:700">DIGITAL MARKETER &amp; LOCAL SEO SPECIALIST</p><h1 style="font-size:42px;line-height:1.1;margin:12px 0">Get found on Google Maps and turn searches into customers.</h1><p style="color:rgba(255,255,255,.7)">I&#39;m Muhammad Umair Tarar. I help local businesses rank higher on Google Maps and grow with SEO, social media and Meta Ads.</p></div></div></div>
 
     <script type="module" src="/client/App.tsx"></script>
   </body>
