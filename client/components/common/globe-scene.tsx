@@ -443,7 +443,7 @@ export default function GlobeScene({ active = true }: { active?: boolean }) {
     >
       <Canvas
         frameloop={active ? "always" : "never"}
-        dpr={[1, 1.4]}
+        dpr={[1, 1.25]}
         camera={{ position: [0, 0, 6.4], fov: 38 }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         style={{ background: "transparent" }}

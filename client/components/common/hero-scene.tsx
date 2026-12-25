@@ -210,7 +210,7 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
-      dpr={[1, 1.4]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0.5, 6.2], fov: 38 }}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ background: "transparent" }}

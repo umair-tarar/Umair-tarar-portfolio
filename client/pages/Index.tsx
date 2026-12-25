@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import HeroSection from "@/components/sections/hero-section";
 import KeywordBand from "@/components/sections/keyword-band";
 import AboutSection from "@/components/sections/about-section";
@@ -28,6 +28,24 @@ const FaqSection = lazy(() => import("@/components/sections/faq-section"));
 const BookingSection = lazy(() => import("@/components/sections/booking-section"));
 const CtaSection = lazy(() => import("@/components/sections/cta-section"));
 
+
+/** Mounts a below-fold section only when it is near the viewport, so its
+ * chunk (and any 3D scene inside) never competes with the first screen. */
+function LazySection({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setMounted(true); return; }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setMounted(true); io.disconnect(); }
+    }, { rootMargin: "900px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref}>{mounted ? children : <div aria-hidden className="min-h-[420px]" />}</div>;
+}
+
 export default function Index() {
   useScrollReveal();
   useCardTilt();
@@ -39,27 +57,27 @@ export default function Index() {
       <AboutSection />
       <SectionDivider />
       <Suspense fallback={null}>
-        <CapabilitiesSection />
-        <ProblemSection />
+        <LazySection><CapabilitiesSection /></LazySection>
+        <LazySection><ProblemSection /></LazySection>
         <SectionDivider />
-        <FunnelSection />
-        <MapPackDemo />
-        <TerminalSection />
-        <WorkSection />
-        <ProjectsSection />
-        <BeforeAfterSection />
-        <PricingSection />
+        <LazySection><FunnelSection /></LazySection>
+        <LazySection><MapPackDemo /></LazySection>
+        <LazySection><TerminalSection /></LazySection>
+        <LazySection><WorkSection /></LazySection>
+        <LazySection><ProjectsSection /></LazySection>
+        <LazySection><BeforeAfterSection /></LazySection>
+        <LazySection><PricingSection /></LazySection>
         <SectionDivider />
-        <WorldSection />
-        <ApproachSection />
-        <RecommendationsSection />
-        <TestimonialsSection />
-        <CalculatorSection />
-        <ToolsSection />
-        <ChecklistSection />
-        <FaqSection />
-        <BookingSection />
-        <CtaSection />
+        <LazySection><WorldSection /></LazySection>
+        <LazySection><ApproachSection /></LazySection>
+        <LazySection><RecommendationsSection /></LazySection>
+        <LazySection><TestimonialsSection /></LazySection>
+        <LazySection><CalculatorSection /></LazySection>
+        <LazySection><ToolsSection /></LazySection>
+        <LazySection><ChecklistSection /></LazySection>
+        <LazySection><FaqSection /></LazySection>
+        <LazySection><BookingSection /></LazySection>
+        <LazySection><CtaSection /></LazySection>
       </Suspense>
     </SiteLayout>
   );

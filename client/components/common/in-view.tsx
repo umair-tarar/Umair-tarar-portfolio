@@ -8,7 +8,7 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 export default function InView({
   children,
   fallback = null,
-  preload = "1500px",
+  preload = "700px",
   className,
 }: {
   children: ReactNode | ((active: boolean) => ReactNode);

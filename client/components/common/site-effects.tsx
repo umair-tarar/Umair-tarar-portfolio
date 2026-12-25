@@ -34,7 +34,7 @@ export default function SiteEffects() {
     // ---- smooth scrolling ----
     let lenis: Lenis | null = null;
     let lenisRaf = 0;
-    if (!reduce) {
+    if (!reduce && fine) {
       lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: false });
       window.__lenis = lenis;
       const loop = (time: number) => {
@@ -91,9 +91,12 @@ export default function SiteEffects() {
       cur.x += (target.x - cur.x) * 0.2;
       cur.y += (target.y - cur.y) * 0.2;
       if (ring.current) ring.current.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
-      ringRaf = requestAnimationFrame(ringLoop);
+      // Stop the loop once the ring has caught up; pointermove restarts it.
+      if (Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.5) ringRaf = requestAnimationFrame(ringLoop);
+      else ringRaf = 0;
     };
     const onMove = (e: PointerEvent) => {
+      if (fine && !reduce && !ringRaf) ringRaf = requestAnimationFrame(ringLoop);
       target.x = e.clientX;
       target.y = e.clientY;
       if (ring.current) {

@@ -11,10 +11,11 @@ export default function ParticleNetwork() {
     const canvas = ref.current;
     if (!canvas) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches || window.innerWidth < 768) return; // phones stay light
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let w = 0;
     let h = 0;
     type P = { x: number; y: number; vx: number; vy: number };
@@ -29,7 +30,7 @@ export default function ParticleNetwork() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(42, Math.max(16, Math.round((w * h) / 42000)));
+      const count = Math.min(30, Math.max(14, Math.round((w * h) / 60000)));
       pts = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,

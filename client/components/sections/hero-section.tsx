@@ -38,7 +38,14 @@ const HeroSection = () => {
   const [show3D, setShow3D] = useState(false);
   const [heroActive, setHeroActive] = useState(true);
   const sceneBox = useRef<HTMLDivElement>(null);
-  useEffect(() => setShow3D(canRender3D()), []);
+  useEffect(() => {
+    if (!canRender3D()) return;
+    // Let the headline paint first; bring the 3D scene in when idle.
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) { const id = ric(() => setShow3D(true), { timeout: 1500 }); return () => (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id); }
+    const t = window.setTimeout(() => setShow3D(true), 700);
+    return () => window.clearTimeout(t);
+  }, []);
   useEffect(() => {
     const el = sceneBox.current;
     if (!el || typeof IntersectionObserver === "undefined") return;

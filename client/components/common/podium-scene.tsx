@@ -80,7 +80,7 @@ export default function PodiumScene({ rank, active = true }: { rank: number; act
     <div className="relative h-[340px] w-full">
       <Canvas
         frameloop={active ? "always" : "never"}
-        dpr={[1, 1.3]}
+        dpr={[1, 1.15]}
         camera={{ position: [0, 3.2, 10.8], fov: 36 }}
         onCreated={({ camera }) => camera.lookAt(0, 1.2, 0)}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}

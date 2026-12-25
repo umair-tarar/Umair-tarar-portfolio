@@ -124,7 +124,7 @@ export default function Funnel3D({ active = true }: { active?: boolean }) {
       <Canvas
         orthographic
         frameloop={active ? "always" : "never"}
-        dpr={[1, 1.3]}
+        dpr={[1, 1.15]}
         camera={{ zoom: 76, position: [0, 0, 12] }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         style={{ background: "transparent" }}

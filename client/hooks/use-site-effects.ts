@@ -64,8 +64,8 @@ export function useCardTilt() {
       const el = (e.target as HTMLElement).closest<HTMLElement>(".tilt");
       if (el && !el.contains(e.relatedTarget as Node)) reset(el);
     };
-    document.addEventListener("pointermove", onMove);
-    document.addEventListener("pointerout", onOut);
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerout", onOut, { passive: true });
     return () => {
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerout", onOut);
