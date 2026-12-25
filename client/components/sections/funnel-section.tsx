@@ -100,9 +100,9 @@ function FunnelVisual() {
   useEffect(() => setOk3D(canRender3D()), []);
   if (!ok3D) return <FunnelGraphic />;
   return (
-    <InView className="min-h-[500px]" fallback={<FunnelGraphic />}>
+    <InView className="h-[500px]" fallback={<div className="flex h-[500px] items-center"><FunnelGraphic /></div>}>
       {(active) => (
-        <Suspense fallback={<FunnelGraphic />}>
+        <Suspense fallback={<div className="flex h-[500px] items-center"><FunnelGraphic /></div>}>
           <Funnel3D active={active} />
         </Suspense>
       )}

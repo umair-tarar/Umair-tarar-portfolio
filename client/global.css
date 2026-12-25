@@ -98,7 +98,9 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* No CSS smooth-scroll: it fights programmatic/native scrolling and
+       caused scroll jumping. Explicit smooth behaviour stays on buttons. */
+    overflow-anchor: none;
     scrollbar-width: none;
   }
 
@@ -786,8 +788,6 @@
   }
 }
 
-/* Performance: offscreen sections skip rendering work until scrolled near. */
-main section:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 @media (max-width: 767px) {
   /* Big blurred aurora blobs are the costliest paint on phones; keep the
      colours, drop the drift animation. */

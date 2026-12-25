@@ -21,8 +21,12 @@ function RotatingWord() {
     return () => clearInterval(id);
   }, []);
   return (
-    <span key={i} className="word-swap brand-gradient inline-block whitespace-nowrap">
-      {ROTATING_WORDS[i]}
+    <span className="relative inline-grid align-baseline">
+      {/* Invisible longest word reserves width/height so rotation never shifts layout */}
+      <span aria-hidden className="invisible col-start-1 row-start-1 whitespace-nowrap">Nearby Customers</span>
+      <span key={i} className="word-swap brand-gradient col-start-1 row-start-1 whitespace-nowrap">
+        {ROTATING_WORDS[i]}
+      </span>
     </span>
   );
 }

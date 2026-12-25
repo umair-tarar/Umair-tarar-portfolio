@@ -1,15 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ArrowUp, ClipboardCheck, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/brand-icons";
-import type Lenis from "lenis";
 const ChatWidget = lazy(() => import("@/components/common/chat-widget"));
 import { CONTACT } from "@/data/site";
-
-declare global {
-  interface Window {
-    __lenis?: Lenis;
-  }
-}
 
 /**
  * Site-wide polish: smooth scrolling, scroll progress bar, cursor spotlight,
@@ -29,24 +22,8 @@ export default function SiteEffects() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
-    // ---- smooth scrolling ----
-    let lenis: Lenis | null = null;
-    let lenisRaf = 0;
-    let cancelled = false;
-    if (!reduce && fine && window.innerWidth >= 1024) {
-      // Load Lenis after first paint so it never blocks the hero.
-      const start = () => {
-        void import("lenis").then(({ default: LenisCtor }) => {
-          if (cancelled) return;
-          lenis = new LenisCtor({ lerp: 0.12, wheelMultiplier: 1, anchors: false });
-          window.__lenis = lenis;
-          const loop = (time: number) => { lenis?.raf(time); lenisRaf = requestAnimationFrame(loop); };
-          lenisRaf = requestAnimationFrame(loop);
-        });
-      };
-      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-      if (ric) ric(start, { timeout: 3000 }); else window.setTimeout(start, 1800);
-    }
+    // Lenis disabled: it fought native scroll + layout changes and caused
+    // the page to jump back to the hero while scrolling. Native scroll only.
 
     // ---- scroll progress, parallax, back-to-top ----
     let raf = 0;
@@ -149,23 +126,15 @@ export default function SiteEffects() {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       if (raf) cancelAnimationFrame(raf);
-      if (lenisRaf) cancelAnimationFrame(lenisRaf);
       if (ringRaf) cancelAnimationFrame(ringRaf);
-      cancelled = true;
-      lenis?.destroy();
-      delete window.__lenis;
     };
   }, []);
 
-  const goTop = () => {
-    if (window.__lenis) window.__lenis.scrollTo(0);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const goTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const goAudit = () => {
     const el = document.getElementById("book");
     if (!el) return;
-    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -90 });
-    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
   };
 
   const waLink = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(

@@ -1,28 +1,32 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 export function HashScroll() {
   const location = useLocation();
+  const first = useRef(true);
+  const prevPath = useRef(location.pathname);
 
   useEffect(() => {
     const { hash, pathname } = location;
-    // If there's a hash, try to find the element and scroll to it smoothly
+    // Never scroll on first mount: the old code smooth-scrolled to top on
+    // load, which dragged the page back to the hero if the user had
+    // already started scrolling.
+    if (first.current) {
+      first.current = false;
+      prevPath.current = pathname;
+      if (!hash) return;
+    }
     if (hash) {
       const id = hash.replace("#", "");
-      // slight delay to ensure target exists after route change
       const t = setTimeout(() => {
         const el = document.getElementById(id);
-        if (el) {
-          if (window.__lenis) window.__lenis.scrollTo(el, { offset: -90 });
-          else el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
       }, 0);
+      prevPath.current = pathname;
       return () => clearTimeout(t);
     }
-
-    // If no hash, scroll to top on pathname changes for smooth page transitions
-    if (window.__lenis) window.__lenis.scrollTo(0);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+    if (prevPath.current !== pathname) window.scrollTo({ top: 0 });
+    prevPath.current = pathname;
   }, [location.hash, location.pathname]);
 
   return null;

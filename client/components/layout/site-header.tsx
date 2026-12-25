@@ -47,8 +47,7 @@ export const SiteHeader = () => {
       const id = href.split("#")[1];
       const el = document.getElementById(id);
       if (el) {
-        if (window.__lenis) window.__lenis.scrollTo(el, { offset: -90 });
-        else el.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
       } else {
         // update URL and attempt to scroll after brief delay
         window.history.pushState(
@@ -59,14 +58,12 @@ export const SiteHeader = () => {
         setTimeout(() => {
           const el2 = document.getElementById(id);
           if (el2) {
-            if (window.__lenis) window.__lenis.scrollTo(el2, { offset: -90 });
-            else el2.scrollIntoView({ behavior: "smooth", block: "start" });
+            window.scrollTo({ top: el2.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
           }
         }, 150);
       }
       if (label === "Home") {
-        if (window.__lenis) window.__lenis.scrollTo(0);
-        else window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
   };
@@ -78,9 +75,7 @@ export const SiteHeader = () => {
           to="/"
           className="text-lg font-semibold tracking-wide text-white"
           onClick={() =>
-            window.__lenis
-              ? window.__lenis.scrollTo(0)
-              : window.scrollTo({ top: 0, behavior: "smooth" })
+            window.scrollTo({ top: 0, behavior: "smooth" })
           }
         >
           M.Umair
