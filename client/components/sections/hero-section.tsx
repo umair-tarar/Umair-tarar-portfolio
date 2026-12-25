@@ -42,8 +42,8 @@ const HeroSection = () => {
     if (!canRender3D()) return;
     // Let the headline paint first; bring the 3D scene in when idle.
     const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
-    if (ric) { const id = ric(() => setShow3D(true), { timeout: 1500 }); return () => (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id); }
-    const t = window.setTimeout(() => setShow3D(true), 700);
+    if (ric) { const id = ric(() => setShow3D(true), { timeout: 4000 }); return () => (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id); }
+    const t = window.setTimeout(() => setShow3D(true), 3000);
     return () => window.clearTimeout(t);
   }, []);
   useEffect(() => {
@@ -76,14 +76,14 @@ const HeroSection = () => {
           </span>
 
           <p
-            style={{ animationDelay: "120ms" }}
+            style={{ animationDelay: "40ms" }}
             className="hero-in mt-6 text-sm font-semibold uppercase tracking-[0.25em] text-brand"
           >
-            <ScrambleText text="Digital Marketer & Local SEO Specialist" delay={350} />
+            <ScrambleText text="Digital Marketer & Local SEO Specialist" delay={0} duration={500} />
           </p>
 
           <h1
-            style={{ animationDelay: "240ms" }}
+            style={{ animationDelay: "80ms" }}
             className="hero-in mt-3 text-balance text-4xl font-semibold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl"
           >
             Get found on <RotatingWord />
@@ -91,7 +91,7 @@ const HeroSection = () => {
           </h1>
 
           <p
-            style={{ animationDelay: "380ms" }}
+            style={{ animationDelay: "120ms" }}
             className="hero-in mt-6 max-w-xl text-base text-foreground/70 sm:text-lg"
           >
             I'm Muhammad Umair Tarar. I help local businesses rank higher on
@@ -100,7 +100,7 @@ const HeroSection = () => {
           </p>
 
           <div
-            style={{ animationDelay: "520ms" }}
+            style={{ animationDelay: "160ms" }}
             className="hero-in mt-9 flex flex-wrap items-center gap-4"
           >
             <a
@@ -119,7 +119,7 @@ const HeroSection = () => {
           </div>
 
           <div
-            style={{ animationDelay: "660ms" }}
+            style={{ animationDelay: "200ms" }}
             className="hero-in mt-8 max-w-md rounded-2xl border border-white/10 bg-white/5 p-4 text-sm"
           >
             <p className="font-semibold text-foreground">

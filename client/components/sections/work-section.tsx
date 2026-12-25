@@ -8,9 +8,9 @@ const platforms = [
     description:
       "Campaign performance, creative insights, and audience trends.",
     images: [
-      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2Fbd9de3e88f7b4a2c9b4986e5ced66c47?format=webp&width=1200",
-      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2Fe0643eacee324034b5354aa9ff4eb319?format=webp&width=1200",
-      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2F96ab48bb177d47bebf3dd76aff0ec7f9?format=webp&width=1200",
+      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2Fbd9de3e88f7b4a2c9b4986e5ced66c47?format=webp&width=800",
+      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2Fe0643eacee324034b5354aa9ff4eb319?format=webp&width=800",
+      "https://cdn.builder.io/api/v1/image/assets%2F6d06ba76753445c38e130bc1fe8d8a2d%2F96ab48bb177d47bebf3dd76aff0ec7f9?format=webp&width=800",
     ],
   },
   {
@@ -28,9 +28,9 @@ const platforms = [
     title: "LinkedIn",
     description: "B2B reach, content testing, and lead generation signals.",
     images: [
-      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2F0932b4643095466693e2f8a121bde345?format=webp&width=1200",
-      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2Feffd7ca5f17c47468cd4cc7ecc30940a?format=webp&width=1200",
-      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2F17773d4a48a14d31aeff1a1d74ddfe84?format=webp&width=1200",
+      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2F0932b4643095466693e2f8a121bde345?format=webp&width=800",
+      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2Feffd7ca5f17c47468cd4cc7ecc30940a?format=webp&width=800",
+      "https://cdn.builder.io/api/v1/image/assets%2F9520530dc4ad40b69e10a60f5d1acf5b%2F17773d4a48a14d31aeff1a1d74ddfe84?format=webp&width=800",
     ],
   },
 ];

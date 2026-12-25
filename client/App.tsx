@@ -2,7 +2,7 @@ import "./global.css";
 
 import { Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import { HashScroll } from "@/components/common/hash-scroll";
@@ -27,7 +27,7 @@ const App = () => (
         </Suspense>
       )}
     </PageTransition>
-    <Sonner />
+    <Suspense fallback={null}><Sonner /></Suspense>
   </BrowserRouter>
 );
 

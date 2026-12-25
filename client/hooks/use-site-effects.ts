@@ -80,8 +80,13 @@ export function canRender3D() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     if (!new URLSearchParams(location.search).has("force3d")) {
       // same 3D experience on phones and desktop; only very weak devices get fallbacks
-      const nav = navigator as Navigator & { deviceMemory?: number };
-      const lowPower = (nav.hardwareConcurrency ?? 8) <= 2 || (nav.deviceMemory ?? 8) <= 1;
+      const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
+      if (nav.connection?.saveData) return false;
+      if (nav.connection?.effectiveType && /2g/.test(nav.connection.effectiveType)) return false;
+      // Phones/tablets get the static fallback: three.js parse + WebGL was
+      // the main source of load jank there. Desktop keeps full 3D.
+      if (window.innerWidth < 1024 || !window.matchMedia("(pointer: fine)").matches) return false;
+      const lowPower = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 2;
       if (lowPower) return false;
     }
     const canvas = document.createElement("canvas");

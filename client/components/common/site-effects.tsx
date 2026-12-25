@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ArrowUp, ClipboardCheck, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/brand-icons";
-import { startAnimatedFavicon } from "@/lib/animated-favicon";
-import Lenis from "lenis";
-import ChatWidget from "@/components/common/chat-widget";
+import type Lenis from "lenis";
+const ChatWidget = lazy(() => import("@/components/common/chat-widget"));
 import { CONTACT } from "@/data/site";
 
 declare global {
@@ -29,24 +28,28 @@ export default function SiteEffects() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const stopFavicon = startAnimatedFavicon();
 
     // ---- smooth scrolling ----
     let lenis: Lenis | null = null;
     let lenisRaf = 0;
-    if (!reduce && fine) {
-      lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: false });
-      window.__lenis = lenis;
-      const loop = (time: number) => {
-        lenis?.raf(time);
-        lenisRaf = requestAnimationFrame(loop);
+    let cancelled = false;
+    if (!reduce && fine && window.innerWidth >= 1024) {
+      // Load Lenis after first paint so it never blocks the hero.
+      const start = () => {
+        void import("lenis").then(({ default: LenisCtor }) => {
+          if (cancelled) return;
+          lenis = new LenisCtor({ lerp: 0.12, wheelMultiplier: 1, anchors: false });
+          window.__lenis = lenis;
+          const loop = (time: number) => { lenis?.raf(time); lenisRaf = requestAnimationFrame(loop); };
+          lenisRaf = requestAnimationFrame(loop);
+        });
       };
-      lenisRaf = requestAnimationFrame(loop);
+      const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) ric(start, { timeout: 3000 }); else window.setTimeout(start, 1800);
     }
 
     // ---- scroll progress, parallax, back-to-top ----
     let raf = 0;
-    const auroras = Array.from(document.querySelectorAll<HTMLElement>(".aurora"));
     const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     const onScroll = () => {
       if (raf) return;
@@ -56,11 +59,8 @@ export default function SiteEffects() {
         const p = max > 0 ? window.scrollY / max : 0;
         if (bar.current) bar.current.style.transform = `scaleX(${p})`;
         if (topRing.current) topRing.current.style.strokeDashoffset = String(125.66 * (1 - p));
-        setShowTop(window.scrollY > 700);
-        if (!reduce) {
-          auroras.forEach((el, i) => {
-            el.style.translate = `0 ${window.scrollY * (i ? -0.08 : 0.14)}px`;
-          });
+        setShowTop((v) => { const n = window.scrollY > 700; return v === n ? v : n; });
+        if (!reduce && fine) {
           // Depth: elements drift at their own speed as they cross the screen.
           parallaxEls.forEach((el) => {
             const speed = Number(el.dataset.parallax) || 0.06;
@@ -151,7 +151,7 @@ export default function SiteEffects() {
       if (raf) cancelAnimationFrame(raf);
       if (lenisRaf) cancelAnimationFrame(lenisRaf);
       if (ringRaf) cancelAnimationFrame(ringRaf);
-      stopFavicon();
+      cancelled = true;
       lenis?.destroy();
       delete window.__lenis;
     };
@@ -219,7 +219,7 @@ export default function SiteEffects() {
         </button>
       </div>
 
-      <ChatWidget />
+      <Suspense fallback={null}><ChatWidget /></Suspense>
 
       {/* Mobile sticky action bar */}
       <div className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-background/90 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">

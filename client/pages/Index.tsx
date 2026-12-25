@@ -39,11 +39,11 @@ function LazySection({ children }: { children: ReactNode }) {
     if (!el || typeof IntersectionObserver === "undefined") { setMounted(true); return; }
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setMounted(true); io.disconnect(); }
-    }, { rootMargin: "900px 0px" });
+    }, { rootMargin: "600px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref}>{mounted ? children : <div aria-hidden className="min-h-[420px]" />}</div>;
+  return <div ref={ref}>{mounted ? children : <div aria-hidden className="min-h-[760px]" style={{ contentVisibility: "auto", containIntrinsicSize: "auto 760px" }} />}</div>;
 }
 
 export default function Index() {
