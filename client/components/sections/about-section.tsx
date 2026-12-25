@@ -58,7 +58,7 @@ export default function AboutSection() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           {/* Proof card */}
-          <div className="reveal tilt relative mx-auto w-full max-w-md">
+          <div className="reveal relative mx-auto w-full max-w-md">
             <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
             <div className="overflow-hidden rounded-[2rem] border border-brand/40 bg-gradient-to-br from-[#0b1e4b] via-[#071633] to-black p-8 shadow-glow-lg sm:p-10">
               <p className="font-display text-6xl font-extrabold leading-none text-brand sm:text-7xl">9<span className="text-white">+</span></p>
@@ -69,7 +69,7 @@ export default function AboutSection() {
                 <li className="flex gap-3"><span className="text-brand">→</span><span><strong className="text-white">PureListVerifier</strong>, a live email verification SaaS I built and run.</span></li>
                 <li className="flex gap-3"><span className="text-brand">→</span><span><strong className="text-white">Local SEO and Meta Ads</strong> that help local businesses get found on Google Maps and turn searches into calls.</span></li>
               </ul>
-              <a href="#book" className="magnetic btn-shimmer mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 font-semibold text-brand-foreground shadow-glow-lg transition hover:bg-brand-dark">Do you want the same for your business?</a>
+              <a href="#book" className="btn-shimmer mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3 font-semibold text-brand-foreground shadow-glow-lg transition hover:bg-brand-dark">Do you want the same for your business?</a>
             </div>
           </div>
 

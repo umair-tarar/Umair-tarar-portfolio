@@ -38,7 +38,7 @@ const HeroSection = () => {
         <div className="hero-grid" />
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-20 pt-10 lg:grid-cols-2 lg:pt-16">
+      <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-6 pb-20 pt-10 lg:grid-cols-2 lg:pt-16">
         <div>
           <span
             style={{ animationDelay: "0ms" }}
@@ -107,11 +107,11 @@ const HeroSection = () => {
 
         {/* 3D scene + timeline */}
         <div className="space-y-6">
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -inset-x-4 -bottom-4 top-0 -z-10 rounded-[2.5rem] bg-brand/25 blur-3xl" />
             <div className="rounded-[2rem] bg-gradient-to-br from-brand via-accent2/60 to-brand-dark p-[2px] shadow-glow-lg">
               <div className="relative overflow-hidden rounded-[calc(2rem-2px)] bg-background">
-                <img src="/umair.webp" alt="Muhammad Umair Tarar" className="aspect-[4/5] w-full object-cover object-top" fetchPriority="high" decoding="async" />
+                <img src="/umair.webp" alt="Muhammad Umair Tarar" className="aspect-[5/6] w-full object-cover object-top" fetchPriority="high" decoding="async" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/85 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5">
                   <p className="font-display text-xl font-bold text-white">Muhammad Umair Tarar</p>
