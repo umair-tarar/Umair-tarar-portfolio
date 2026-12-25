@@ -119,11 +119,6 @@ const HeroSection = () => {
                 </div>
               </div>
             </div>
-            {CHIPS.map(({ icon: Icon, label, pos, delay }) => (
-              <div key={label} className={`glass absolute ${pos} flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white shadow-glow`} style={{ animation: `float 6s ease-in-out ${delay} infinite` }}>
-                <Icon size={13} className="text-brand" />{label}
-              </div>
-            ))}
           </div>
 
           <article className="card-premium reveal px-8 pb-8 pt-7">
