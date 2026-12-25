@@ -16,47 +16,6 @@ function cssColor(name: string, fallback: string) {
   }
 }
 
-/** Slowly drifting particle field that reacts a little to the mouse. */
-function Particles({ color }: { color: THREE.Color }) {
-  const ref = useRef<THREE.Points>(null);
-  const positions = useMemo(() => {
-    const count = 140;
-    const arr = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const r = 2.2 + Math.random() * 2.2;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      arr[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      arr[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
-      arr[i * 3 + 2] = r * Math.cos(phi) - 1;
-    }
-    return arr;
-  }, []);
-
-  useFrame((state) => {
-    if (!ref.current) return;
-    const t = state.clock.elapsedTime;
-    ref.current.rotation.y = t * 0.07;
-    ref.current.rotation.x = Math.sin(t * 0.2) * 0.08;
-  });
-
-  return (
-    <points ref={ref}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
-      </bufferGeometry>
-      <pointsMaterial
-        color={color}
-        size={0.045}
-        sizeAttenuation
-        transparent
-        opacity={0.8}
-        depthWrite={false}
-      />
-    </points>
-  );
-}
-
 /** A faint rotating wireframe shape behind the pin for a techy feel. */
 function WireShape({ color }: { color: THREE.Color }) {
   const ref = useRef<THREE.Mesh>(null);
@@ -221,7 +180,6 @@ export default function HeroScene({ active = true }: { active?: boolean }) {
       <directionalLight position={[0, 4, 5]} intensity={0.7} />
       <CameraRig />
       <WireShape color={brand} />
-      <Particles color={brand} />
       <MapPin brand={brand} accent={accent} />
     </Canvas>
   );

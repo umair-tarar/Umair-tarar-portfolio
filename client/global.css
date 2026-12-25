@@ -6,22 +6,22 @@
 
 @layer base {
   :root {
-    --background: 236 58% 6%;
+    --background: 0 0% 2%;
     --foreground: 217 65% 96%;
 
-    --card: 235 45% 12%;
+    --card: 222 30% 7%;
     --card-foreground: 217 65% 96%;
 
-    --popover: 235 45% 12%;
+    --popover: 222 30% 7%;
     --popover-foreground: 217 65% 96%;
 
     --primary: 216 92% 39%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 227 57% 18%;
+    --secondary: 222 35% 13%;
     --secondary-foreground: 217 65% 96%;
 
-    --muted: 231 35% 20%;
+    --muted: 222 25% 14%;
     --muted-foreground: 225 20% 70%;
 
     --accent: 216 92% 48%;
@@ -30,13 +30,13 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 231 34% 24%;
-    --input: 231 34% 24%;
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
     --ring: 216 92% 55%;
 
     --radius: 0.75rem;
 
-    --sidebar-background: 235 53% 7%;
+    --sidebar-background: 0 0% 3%;
     --sidebar-foreground: 217 65% 96%;
     --sidebar-primary: 216 92% 39%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -808,4 +808,53 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora, .hero-orbit, .marquee-track { animation: none !important; }
+}
+
+/* --- Dark black background with animated blue glow (no stars) --- */
+body { background-color: #050505; }
+.site-bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(45rem 70rem at -12% 50%, rgb(37 99 235 / 0.32), transparent 65%),
+    radial-gradient(45rem 70rem at 112% 50%, rgb(14 165 233 / 0.28), transparent 65%),
+    radial-gradient(60rem 34rem at 85% -10%, rgb(37 99 235 / 0.18), transparent 65%),
+    radial-gradient(55rem 32rem at 50% 115%, rgb(29 78 216 / 0.16), transparent 65%),
+    #050505;
+  box-shadow:
+    inset 18vw 0 22vw -12vw rgb(37 99 235 / 0.35),
+    inset -18vw 0 22vw -12vw rgb(14 165 233 / 0.32);
+}
+.site-bg-glow::before,
+.site-bg-glow::after {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(59 130 246 / 0.20), rgb(59 130 246 / 0.06) 45%, transparent 70%);
+  will-change: transform, opacity;
+}
+.site-bg-glow::before {
+  top: -25vmax; right: -15vmax;
+  animation: blue-glow-drift 18s ease-in-out infinite alternate;
+}
+.site-bg-glow::after {
+  bottom: -30vmax; left: -18vmax;
+  background: radial-gradient(circle, rgb(14 165 233 / 0.16), rgb(14 165 233 / 0.05) 45%, transparent 70%);
+  animation: blue-glow-drift 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes blue-glow-drift {
+  from { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  to { transform: translate(-6vmax, 4vmax) scale(1.15); opacity: 1; }
+}
+@media (max-width: 1023px) {
+  /* No heavy blur/filter on phones; slow, cheap transform-only drift. */
+  .site-bg-glow::before, .site-bg-glow::after { animation-duration: 30s; opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bg-glow::before, .site-bg-glow::after { animation: none !important; }
 }

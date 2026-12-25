@@ -196,19 +196,6 @@ function Earth({
 }
 
 
-function randomShell(count: number, rMin: number, rMax: number) {
-  const arr = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const r = rMin + Math.random() * (rMax - rMin);
-    const th = Math.random() * Math.PI * 2;
-    const ph = Math.acos(2 * Math.random() - 1);
-    arr[i * 3] = r * Math.sin(ph) * Math.cos(th);
-    arr[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * 0.8;
-    arr[i * 3 + 2] = r * Math.cos(ph) - 6;
-  }
-  return arr;
-}
-
 function glowTexture(color: string) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
@@ -221,45 +208,9 @@ function glowTexture(color: string) {
   return new THREE.CanvasTexture(c);
 }
 
-function ShootingStar({ seed }: { seed: number }) {
-  const ref = useRef<THREE.Mesh>(null);
-  const st = useRef({ next: 1.5 + seed * 2.6, dur: 1.1, x: -4, y: 2 });
-  useFrame((state) => {
-    const m = ref.current;
-    if (!m) return;
-    const t = state.clock.elapsedTime;
-    const s = st.current;
-    const p = (t - s.next) / s.dur;
-    if (p < 0) {
-      m.visible = false;
-      return;
-    }
-    if (p > 1) {
-      s.next = t + 3 + Math.random() * 5;
-      s.x = Math.random() * 9 - 7;
-      s.y = 1.2 + Math.random() * 3;
-      m.visible = false;
-      return;
-    }
-    m.visible = true;
-    m.position.set(s.x + p * 5, s.y - p * 2.4, -3);
-    (m.material as THREE.MeshBasicMaterial).opacity = Math.sin(p * Math.PI) * 0.9;
-  });
-  return (
-    <mesh ref={ref} rotation={[0, 0, -0.45]} visible={false}>
-      <planeGeometry args={[1.7, 0.025]} />
-      <meshBasicMaterial color="#cfe8ff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} />
-    </mesh>
-  );
-}
-
-/** Deep-space backdrop: drifting star layers, soft nebula glows, shooting stars. */
+/** Dark backdrop: soft blue nebula glows only, no stars. */
 function Space() {
-  const s1 = useRef<THREE.Points>(null);
-  const s2 = useRef<THREE.Points>(null);
   const neb = useRef<(THREE.Sprite | null)[]>([]);
-  const pos1 = useMemo(() => randomShell(520, 9, 24), []);
-  const pos2 = useMemo(() => randomShell(240, 7, 18), []);
   const nebulae = useMemo(
     () => [
       { tex: glowTexture("rgba(56,120,255,0.95)"), p: [-5.5, 2.2, -9], s: 15 },
@@ -271,15 +222,6 @@ function Space() {
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
-    if (s1.current) {
-      s1.current.rotation.y = t * 0.012;
-      s1.current.rotation.x = t * 0.004;
-      (s1.current.material as THREE.PointsMaterial).opacity = 0.7 + 0.25 * Math.sin(t * 1.7);
-    }
-    if (s2.current) {
-      s2.current.rotation.y = -t * 0.02;
-      (s2.current.material as THREE.PointsMaterial).opacity = 0.55 + 0.35 * Math.sin(t * 2.3 + 1);
-    }
     neb.current.forEach((sp, i) => {
       if (!sp) return;
       sp.position.x = nebulae[i].p[0] + Math.sin(t * 0.08 + i * 2) * 0.9;
@@ -299,20 +241,6 @@ function Space() {
           <spriteMaterial map={n.tex} transparent opacity={0.32} blending={THREE.AdditiveBlending} depthWrite={false} />
         </sprite>
       ))}
-      <points ref={s1}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[pos1, 3]} />
-        </bufferGeometry>
-        <pointsMaterial color="#BFD8FF" size={0.05} sizeAttenuation transparent opacity={0.8} depthWrite={false} />
-      </points>
-      <points ref={s2}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[pos2, 3]} />
-        </bufferGeometry>
-        <pointsMaterial color="#7DD3FC" size={0.085} sizeAttenuation transparent opacity={0.7} depthWrite={false} />
-      </points>
-      <ShootingStar seed={0} />
-      <ShootingStar seed={1} />
     </>
   );
 }
