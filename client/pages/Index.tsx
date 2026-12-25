@@ -14,6 +14,7 @@ const FunnelSection = lazy(() => import("@/components/sections/funnel-section"))
 const MapPackDemo = lazy(() => import("@/components/sections/map-pack-demo"));
 const TerminalSection = lazy(() => import("@/components/sections/terminal-section"));
 const WorkSection = lazy(() => import("@/components/sections/work-section"));
+const ProjectsSection = lazy(() => import("@/components/sections/projects-section"));
 const BeforeAfterSection = lazy(() => import("@/components/sections/before-after-section"));
 const PricingSection = lazy(() => import("@/components/sections/pricing-section"));
 const WorldSection = lazy(() => import("@/components/sections/world-section"));
@@ -45,6 +46,7 @@ export default function Index() {
         <MapPackDemo />
         <TerminalSection />
         <WorkSection />
+        <ProjectsSection />
         <BeforeAfterSection />
         <PricingSection />
         <SectionDivider />
